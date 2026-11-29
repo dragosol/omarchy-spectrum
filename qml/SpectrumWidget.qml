@@ -416,8 +416,12 @@ Panel {
     readonly property var borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
     readonly property real screenW: screen ? screen.width : 0
     readonly property real screenH: screen ? screen.height : 0
-    readonly property real barW: anchorWindow ? anchorWindow.width : screenW
-    readonly property real barH: anchorWindow ? anchorWindow.height : 0
+    // The bar's window can span the whole screen (Omarchy 4.5 draws popouts in
+    // it), so use the bar strip's thickness, as the shell's KeyboardPanel does.
+    readonly property real barThick: !root.bar ? 0
+      : (typeof root.bar.barSizeFor === "function" && screen ? root.bar.barSizeFor(screen.name) : root.barThickness)
+    readonly property real barW: barThick
+    readonly property real barH: barThick
     readonly property bool containsMouse: cardHover.hovered
     property bool focusPrimed: false
 
