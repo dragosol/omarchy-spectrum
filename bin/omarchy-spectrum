@@ -255,7 +255,9 @@ class Capture:
         if target:
             props += " node.dont-fallback = true"
         props += " }"
-        cmd = ["pw-record"]
+        # --raw: without it pw-record writes stdout as a Sun AU file (24-byte
+        # header, big-endian floats), which reads back as full-scale noise.
+        cmd = ["pw-record", "--raw"]
         if target:
             cmd += ["--target", target]
         cmd += ["-P", props, "--rate", str(RATE), "--channels", "2", "--format", "f32", "-"]
